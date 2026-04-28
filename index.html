@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipe Sharing - Discover & Share Amazing Recipes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">
+        <span class="logo-icon">🍳</span>
+        <h1>RecipeShare</h1>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#recipes" class="nav-link active">Recipes</a></li>
+        <li><a href="#" class="nav-link" onclick="openAddRecipeModal(event)">Add Recipe</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <h2>Share Your Favorite Recipes</h2>
+      <p>Discover delicious recipes from our community</p>
+      <button class="btn btn-primary" onclick="openAddRecipeModal(event)">Share a Recipe</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="recipes" class="recipes-section">
+      <h2>Popular Recipes</h2>
+      <div id="recipes-grid" class="recipes-grid"></div>
+    </section>
+  </main>
+
+  <!-- Add/Edit Recipe Modal -->
+  <div id="recipeModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeRecipeModal()">&times;</span>
+      <h2 id="modalTitle">Add New Recipe</h2>
+      <form id="recipeForm">
+        <div class="form-group">
+          <label for="title">Recipe Title *</label>
+          <input type="text" id="title" required placeholder="e.g., Classic Pasta">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="author">Your Name *</label>
+            <input type="text" id="author" required placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <label for="servings">Servings *</label>
+            <input type="number" id="servings" required min="1" placeholder="4">
+          </div>
+          <div class="form-group">
+            <label for="difficulty">Difficulty *</label>
+            <select id="difficulty" required>
+              <option value="">Select difficulty</option>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="image">Emoji (Recipe Icon) *</label>
+          <input type="text" id="image" required placeholder="🍝" maxlength="2">
+        </div>
+
+        <div class="form-group">
+          <label for="ingredients">Ingredients *</label>
+          <textarea id="ingredients" required placeholder="Enter each ingredient on a new line&#10;e.g.:&#10;400g pasta&#10;200g tomatoes&#10;2 cloves garlic"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="instructions">Instructions *</label>
+          <textarea id="instructions" required placeholder="Step-by-step cooking instructions..."></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeRecipeModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Recipe</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Recipe Detail Modal -->
+  <div id="detailModal" class="modal">
+    <div class="modal-content modal-detail">
+      <span class="close" onclick="closeDetailModal()">&times;</span>
+      <div id="recipeDetail"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 RecipeShare - Share your culinary creativity</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
